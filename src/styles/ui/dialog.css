@@ -1,0 +1,8 @@
+/* กล่องโต้ตอบ <dialog>: .dlg .dlg-body .dlg-err .dlg-actions — ใช้ร่วมกันทุกหน้าต่าง */
+
+.dlg { width: min(560px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 14px; background: #fff; color: var(--ink); box-shadow: 0 20px 60px rgba(30, 29, 26, .35); }
+.dlg::backdrop { background: rgba(30, 29, 26, .45); }
+.dlg-body { padding: 22px 24px 20px; display: flex; flex-direction: column; gap: 16px; }
+.dlg-body h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.dlg-err { margin: 0; padding: 8px 12px; border-radius: 8px; background: #fbe9e7; color: #8c2a1f; font-size: 13px; }
+.dlg-actions { display: flex; justify-content: flex-end; gap: 10px; }

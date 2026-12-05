@@ -1,0 +1,23 @@
+<div class="app">
+  <app-header />
+
+  @if (notices.notice(); as n) {
+    <div class="notice" [class.err]="n.kind === 'error'" [attr.role]="n.kind === 'error' ? 'alert' : 'status'">{{ n.text }}</div>
+  }
+
+  <app-sync-conflict-bar />
+
+  @if (files.newDialogOpen()) {
+    <app-new-layout-dialog (created)="files.createNew($event)" (cancelled)="files.cancelNew()" />
+  }
+
+  @if (sync.restoring()) {
+    <p class="hint" role="status">กำลังกู้งานล่าสุด…</p>
+  } @else if (!docs.hasDocument()) {
+    <app-empty-page />
+  } @else if (view.mode() === 'edit') {
+    <app-design-page />
+  } @else {
+    <app-print-preview class="body" />
+  }
+</div>

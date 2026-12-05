@@ -1,0 +1,10 @@
+@import './toolbar.css';
+@import './canvas.css';
+@import './properties-panel.css';
+
+/*
+ * สไตล์เฉพาะ "หน้าออกแบบ" — แยกจาก styles.css หลัก โหลดพร้อมคอมโพเนนต์ DesignPageComponent (styleUrl)
+ * พึ่งแค่ตัวแปรใน styles/core/tokens.css และคลาสพื้นฐานใน styles/ui (.btn .ibtn .fld .hint ...)
+ */
+app-design-page { display: contents; }
+

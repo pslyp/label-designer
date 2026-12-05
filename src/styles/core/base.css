@@ -1,0 +1,13 @@
+/* พื้นฐาน: reset, ฟอนต์, สถานะ focus, ยูทิลิตี้ .grow */
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 13px/1.4 var(--ui); color: var(--ink); background: #edebe6; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+app-root { display: block; height: 100%; }
+.grow { flex: 1 1 0; min-width: 0; }
+@media print {
+  html, body { background: #fff; height: auto; }
+}

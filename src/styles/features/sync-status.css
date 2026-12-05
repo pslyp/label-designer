@@ -1,0 +1,16 @@
+/* สถานะบันทึกอัตโนมัติ (.sync), แถบแจ้งชน (.sync-bar) และหน้าต่างรหัสพื้นที่ทำงาน (.ws-*) */
+
+.sync { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--mut); font: 12px var(--ui); cursor: pointer; }
+.sync:hover { border-color: var(--accent); color: var(--ink); }
+.sync .dot { width: 8px; height: 8px; border-radius: 50%; background: #b7b2a6; }
+.sync[data-state='saving'] .dot { background: #d29a1c; }
+.sync[data-state='saved'] .dot { background: #2e9e5b; }
+.sync[data-state='offline'] .dot, .sync[data-state='error'] .dot { background: #d9822b; }
+.sync[data-state='conflict'] .dot { background: #c93c2b; }
+
+.sync-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 9px 16px; background: #fdf1dc; border-bottom: 1px solid #ecd3a0; color: #6e4300; font-size: 13px; }
+.sync-bar p { margin: 0; flex: 1 1 280px; }
+
+.ws-body p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--mut); }
+.ws-row { display: flex; gap: 8px; }
+.ws-row input { flex: 1 1 auto; min-width: 0; font: 12px var(--mono); }

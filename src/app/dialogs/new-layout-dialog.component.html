@@ -1,0 +1,49 @@
+<dialog #dlg class="dlg" aria-labelledby="nl-title" (cancel)="onCancel($event)" (click)="onBackdrop($event)">
+  <form class="dlg-body" (submit)="submit($event)">
+    <h2 id="nl-title">สร้างเลย์เอาต์ใหม่</h2>
+
+    <div class="dlg-grid">
+      <div class="dlg-fields">
+        <label class="fld"><span>ชื่อเลย์เอาต์</span>
+          <input #nameInput maxlength="200" [value]="name()" (input)="name.set($any($event.target).value)" /></label>
+
+        <label class="fld"><span>ชนิดเลย์เอาต์ (Layout type)</span>
+          <select (change)="setType($event)">
+            @for (p of presets; track p.id) {
+              <option [value]="p.id" [selected]="p.id === pageType()">{{ p.label }}</option>
+            }
+            <option value="Custom" [selected]="pageType() === 'Custom'">กำหนดเอง</option>
+          </select></label>
+
+        <div class="fld">
+          <span id="nl-orient">ทิศทาง</span>
+          <div class="seg" role="group" aria-labelledby="nl-orient">
+            <button type="button" [attr.aria-pressed]="!landscape()" (click)="setOrientation(false)">แนวตั้ง</button>
+            <button type="button" [attr.aria-pressed]="landscape()" (click)="setOrientation(true)">แนวนอน</button>
+          </div>
+        </div>
+
+        <div class="g2">
+          <app-number-field label="กว้าง" unit="มม." [value]="w()" [digits]="3" [min]="1" [max]="maxMm" [clampToRange]="false"
+            (valueChange)="setWidth($event)" />
+          <app-number-field label="สูง" unit="มม." [value]="h()" [digits]="3" [min]="1" [max]="maxMm" [clampToRange]="false"
+            (valueChange)="setHeight($event)" />
+        </div>
+      </div>
+
+      <div class="dlg-preview" aria-hidden="true">
+        <div class="page" [attr.style]="previewStyle()"></div>
+        <small>{{ w() }} × {{ h() }} มม.</small>
+      </div>
+    </div>
+
+    @if (error(); as e) {
+      <p class="dlg-err" role="alert">{{ e }}</p>
+    }
+
+    <div class="dlg-actions">
+      <button type="button" class="btn" (click)="cancelled.emit()">ยกเลิก</button>
+      <button type="submit" class="btn primary" [disabled]="!!error()">สร้าง</button>
+    </div>
+  </form>
+</dialog>

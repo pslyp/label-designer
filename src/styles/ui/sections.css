@@ -1,0 +1,5 @@
+/* กล่องหัวข้อ/กลุ่มช่องกรอก: .sec — ใช้ทั้งแผงคุณสมบัติและแผงตั้งค่าหน้าพิมพ์ */
+
+.sec { padding: 14px 16px; border-bottom: 1px solid #e7e4dd; display: flex; flex-direction: column; gap: 10px; }
+.sec.last { border-bottom: 0; }
+.sec h3 { margin: 0; font-size: 12px; font-weight: 600; color: #3f3c36; }

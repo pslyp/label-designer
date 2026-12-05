@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "nodenext",
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": ".core-out",
+    "rootDir": ".",
+    "lib": ["ES2022", "dom"],
+    "types": []
+  },
+  "files": ["scripts/core-check.ts"]
+}

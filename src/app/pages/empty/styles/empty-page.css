@@ -1,0 +1,8 @@
+/* หน้า "ยังไม่มีเลย์เอาต์" — ใช้แค่ตัวแปรจาก core/tokens.css และปุ่ม .btn จาก ui/buttons.css */
+
+.empty { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 32px 16px; background: #edebe6; }
+.empty-card { width: min(440px, 100%); padding: 32px 28px; text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 30px rgba(30, 29, 26, .08); }
+.empty-mark { width: 48px; height: 48px; margin: 0 auto 14px; border-radius: 12px; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; }
+.empty-card h1 { margin: 0 0 6px; font-size: 18px; font-weight: 600; }
+.empty-card p { margin: 0 0 20px; font-size: 13px; line-height: 1.55; color: var(--mut); }
+.empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }

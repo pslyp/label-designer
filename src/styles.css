@@ -1,0 +1,22 @@
+/*
+ * จุดเข้าเดียวของสไตล์ทั้งแอป — มีแต่ @import ไม่มีกฎ CSS อยู่ในไฟล์นี้
+ * ดูวิธีคัดลอกไปใช้กับโปรเจกต์/หน้าอื่นที่ src/styles/README.md
+ */
+
+/* 1) แกนกลาง: ใช้ได้ทุกหน้า */
+@import './styles/core/tokens.css';
+@import './styles/core/base.css';
+@import './styles/ui/buttons.css';
+@import './styles/ui/forms.css';
+@import './styles/ui/feedback.css';
+@import './styles/ui/sections.css';
+@import './styles/ui/dialog.css';
+@import './styles/layout/shell.css';
+
+/* 2) สไตล์ของหน้าที่ยังใช้ร่วมกันแบบ global
+ *    (หน้าออกแบบแยกออกไปแล้ว: app/pages/design/styles/ โหลดพร้อมคอมโพเนนต์ของหน้านั้น) */
+@import './styles/pages/print.css';
+
+/* 3) ส่วนประกอบเดี่ยวที่ใช้ข้ามหน้า */
+@import './styles/features/new-layout-dialog.css';
+@import './styles/features/sync-status.css';

@@ -1,0 +1,13 @@
+/* ข้อความแจ้งผู้ใช้: .notice .note .hint .dim */
+
+.notice { padding: 8px 16px; font-size: 13px; background: var(--soft); border-bottom: 1px solid #c4dedc; color: #0a5a59; }
+.notice.err { background: #fbe9e7; border-bottom-color: #f0c4be; color: #8c2a1f; }
+.hint { padding: 28px 20px; text-align: center; color: var(--mut); }
+.dim { opacity: .4; }
+.note { display: flex; gap: 10px; padding: 10px 12px; border-radius: 8px; background: var(--soft); font-size: 12px; line-height: 1.45; }
+.note app-icon { color: var(--accent); margin-top: 1px; }
+.note.warn { background: #fdf1dc; }
+.note.warn app-icon { color: #9a5b00; }
+@media print {
+  .notice { display: none !important; }
+}

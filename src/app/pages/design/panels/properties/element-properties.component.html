@@ -1,0 +1,97 @@
+<div class="phead">
+  <span class="ic"><app-icon [d]="KIND_ICON[el.type]" /></span>
+  <div class="nm">
+    <input [value]="el.name" (change)="onText('name', $event)" aria-label="ชื่อวัตถุ" />
+    <small>{{ KIND_LABEL[el.type] }}</small>
+  </div>
+</div>
+
+<section class="sec">
+  <h3>ตำแหน่งและขนาด</h3>
+  <div class="g2">
+    <app-number-field label="X" unit="มม." [value]="el.x" (valueChange)="setNumber('x', $event)" />
+    <app-number-field label="Y" unit="มม." [value]="el.y" (valueChange)="setNumber('y', $event)" />
+    <app-number-field [label]="el.type === 'line' ? 'ความยาว' : 'กว้าง'" unit="มม." [value]="el.w" [min]="0.1" (valueChange)="setNumber('w', $event)" />
+    <app-number-field [label]="el.type === 'line' ? 'ความหนา' : 'สูง'" unit="มม." [value]="el.h" [min]="0.1"
+      (valueChange)="setNumber('h', $event)" />
+    <app-number-field label="หมุน" unit="°" [value]="el.rotation" [step]="1" [digits]="1" (valueChange)="setNumber('rotation', $event)" />
+    <div class="fld"><span>หมุนเร็ว</span>
+      <div class="row">
+        <button type="button" class="btn" title="หมุนซ้าย 90°" [disabled]="el.locked" (click)="rotateBy(-90)">⟲ 90°</button>
+        <button type="button" class="btn" title="หมุนขวา 90°" [disabled]="el.locked" (click)="rotateBy(90)">⟳ 90°</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+@if (el.type === 'text') {
+  <app-text-alignment [el]="el" />
+} @else {
+  <app-shape-alignment />
+}
+
+@if (el.type === 'text') {
+  <section class="sec">
+    <h3>ข้อความ</h3>
+    <label class="fld"><span>เนื้อหา</span>
+      <input [value]="el.text ?? ''" (change)="onText('text', $event)" /></label>
+    <button type="button" class="btn" [disabled]="el.locked" (click)="editOnCanvas()">
+      <app-icon [d]="I.pencil" [size]="16" />แก้ไขบนฉลาก (ดับเบิลคลิก / Enter)
+    </button>
+    <label class="fld"><span>ฟอนต์</span>
+      <input [value]="el.fontFamily ?? ''" (change)="onText('fontFamily', $event)" /></label>
+    <div class="g2">
+      <app-number-field label="ขนาด" unit="pt" [value]="el.fontSize" [step]="0.5" [min]="1"
+        (valueChange)="setNumber('fontSize', $event)" />
+      <app-color-field label="สีตัวอักษร" [value]="el.color ?? '#1e1d1a'" [text]="(el.color ?? '').toUpperCase()"
+        (valueChange)="setString('color', $event)" />
+    </div>
+    <div class="row">
+      <div>
+        @for (b of formatBtns; track b.key) {
+          <button type="button" class="ibtn bd" [title]="b.label" [attr.aria-label]="b.label"
+            [attr.aria-pressed]="!!el[b.key]" (click)="toggleFlag(b.key)"><app-icon [d]="b.d" /></button>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+@if (el.type === 'rect' || el.type === 'ellipse') {
+  <section class="sec">
+    <h3>สีและเส้นขอบ</h3>
+    <div class="g2">
+      <app-color-field label="สีพื้น" [value]="el.fill && el.fill !== 'none' ? el.fill : '#ffffff'"
+        [text]="el.fill === 'none' ? 'ไม่มี' : (el.fill ?? '').toUpperCase()" (valueChange)="setString('fill', $event)" />
+      <app-color-field label="สีขอบ" [value]="el.stroke ?? '#1e1d1a'" [text]="(el.stroke ?? '').toUpperCase()"
+        (valueChange)="setString('stroke', $event)" />
+    </div>
+    <app-number-field label="ความหนาขอบ" unit="มม." [value]="el.strokeWidth" [min]="0"
+      (valueChange)="setNumber('strokeWidth', $event)" />
+    <button type="button" class="btn" (click)="toggleFill()">{{ el.fill === 'none' ? 'ใส่สีพื้น' : 'ไม่มีสีพื้น' }}</button>
+  </section>
+}
+
+@if (el.type === 'line' || el.type === 'image' || el.type === 'barcode' || el.type === 'qr') {
+  <section class="sec">
+    <h3>สี</h3>
+    <app-color-field [label]="el.type === 'image' ? 'สีพื้นโลโก้' : 'สี'" [value]="el.color ?? '#1e1d1a'"
+      [text]="(el.color ?? '').toUpperCase()" (valueChange)="setString('color', $event)" />
+  </section>
+}
+
+@if (el.type === 'barcode') {
+  <section class="sec">
+    <h3>บาร์โค้ด</h3>
+    <label class="fld"><span>ตัวเลขใต้แท่ง</span>
+      <input [value]="el.digits ?? ''" (change)="onText('digits', $event)" /></label>
+  </section>
+}
+
+@if (el.type === 'text' || el.type === 'barcode' || el.type === 'qr') {
+  <section class="sec last">
+    <h3>ผูกกับข้อมูล</h3>
+    <label class="fld"><span>ชื่อคอลัมน์</span>
+      <input [value]="el.bind ?? ''" [placeholder]="bindHint" (change)="onText('bind', $event)" /></label>
+  </section>
+}

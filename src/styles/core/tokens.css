@@ -1,0 +1,3 @@
+/* ตัวแปรสี/ฟอนต์ของแอป — แก้ที่นี่ที่เดียวเพื่อเปลี่ยนธีม (ทุกไฟล์อื่นอ้างผ่าน var(--...)) */
+
+:root { --accent: #0e7c7b; --soft: #e3f1f0; --ink: #1e1d1a; --mut: #6b675f; --line: #ddd9d1; --ui: 'IBM Plex Sans Thai', 'Noto Sans Thai', 'Leelawadee UI', Tahoma, system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace; }

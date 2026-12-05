@@ -1,0 +1,23 @@
+/* หน้าออกแบบ: แผงคุณสมบัติ/เลเยอร์ .panel .tabs .phead .sec .layers */
+
+.panel { flex: 1 1 304px; max-width: 340px; display: flex; flex-direction: column; background: #fff; border-left: 1px solid var(--line); min-height: 0; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1 1 0; height: 44px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-weight: 500; color: var(--mut); }
+.tabs button[aria-selected='true'] { border-bottom-color: var(--accent); color: var(--accent); font-weight: 600; }
+.pbody { flex: 1 1 0; overflow: auto; }
+.phead { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid #e7e4dd; }
+.phead .ic { width: 34px; height: 34px; border-radius: 8px; background: var(--soft); color: var(--accent); display: flex; align-items: center; justify-content: center; flex: none; }
+.phead .nm { flex: 1 1 0; min-width: 0; }
+.phead input { width: 100%; border: 1px solid transparent; border-radius: 6px; padding: 2px 6px; margin-left: -6px; font-size: 14px; font-weight: 600; background: transparent; }
+.phead input:hover, .phead input:focus { border-color: #d4d0c7; background: #fff; }
+.phead small { display: block; font-size: 12px; color: var(--mut); }
+.layers { list-style: none; margin: 0; padding: 8px; display: flex; flex-direction: column; gap: 2px; overflow: auto; flex: 1 1 0; }
+.layers li { display: flex; align-items: center; gap: 2px; }
+.lrow { flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; border: 1px solid transparent; background: transparent; text-align: left; }
+.lrow[aria-pressed='true'] { border-color: var(--accent); background: var(--soft); color: var(--accent); }
+.lrow span { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (max-width: 760px) {
+  .panel { flex: 1 1 100%; max-width: none; border-left: 0; border-right: 0; border-top: 1px solid var(--line); }
+}
+.alignrow { display: flex; flex-wrap: wrap; gap: 4px; }
+

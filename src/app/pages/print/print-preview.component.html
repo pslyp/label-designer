@@ -1,0 +1,89 @@
+<aside class="pside" aria-label="ตั้งค่าการพิมพ์">
+  <section class="sec">
+    <h3>เครื่องพิมพ์</h3>
+    <div class="printer">
+      <span class="dot" aria-hidden="true"></span>
+      <div>
+        <div style="font-weight: 500">เลือกเครื่องพิมพ์ในหน้าต่างพิมพ์ของเบราว์เซอร์</div>
+        <small style="color: var(--mut)">กด “พิมพ์” แล้วเลือกเครื่องพิมพ์หรือบันทึกเป็น PDF</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h3>การจัดวางบนแผ่น A4</h3>
+    <div class="g2">
+      <app-number-field label="คอลัมน์" unit="ช่อง" [value]="cols()" [step]="1" [min]="1" [max]="20" [integer]="true" [digits]="3" (valueChange)="cols.set($event)" />
+      <app-number-field label="แถว" unit="ช่อง" [value]="rows()" [step]="1" [min]="1" [max]="40" [integer]="true" [digits]="3" (valueChange)="rows.set($event)" />
+    </div>
+    <app-number-field label="จำนวนฉลากที่พิมพ์" unit="ดวง" [value]="count()" [step]="1" [min]="1" [max]="2000" [integer]="true" [digits]="3" (valueChange)="count.set($event)" />
+  </section>
+
+  <section class="sec">
+    <h3>ระยะขอบและช่องไฟ</h3>
+    <div class="g2">
+      <app-number-field label="ขอบบน" unit="มม." [value]="top()" [step]="0.1" [min]="0" [max]="200" [digits]="3" (valueChange)="top.set($event)" />
+      <app-number-field label="ขอบซ้าย" unit="มม." [value]="left()" [step]="0.1" [min]="0" [max]="200" [digits]="3" (valueChange)="left.set($event)" />
+      <app-number-field label="ช่องไฟแนวนอน" unit="มม." [value]="gapX()" [step]="0.1" [min]="0" [max]="200" [digits]="3" (valueChange)="gapX.set($event)" />
+      <app-number-field label="ช่องไฟแนวตั้ง" unit="มม." [value]="gapY()" [step]="0.1" [min]="0" [max]="200" [digits]="3" (valueChange)="gapY.set($event)" />
+    </div>
+    @if (!fits()) {
+      <div class="note warn" role="alert">
+        <app-icon [d]="I.info" />
+        <span>ฉลากล้นขอบกระดาษ A4 — ลดจำนวนคอลัมน์/แถว หรือปรับระยะขอบ</span>
+      </div>
+    }
+  </section>
+
+  <section class="sec last">
+    <h3>ตัวเลือกการพิมพ์</h3>
+    <div class="optrow">
+      <div>พิมพ์กรอบฉลาก<small>ใช้ตอนทดสอบบนกระดาษเปล่า</small></div>
+      <button type="button" class="sw" role="switch" aria-label="พิมพ์กรอบฉลาก" [attr.aria-checked]="frame()"
+        (click)="frame.set(!frame())"></button>
+    </div>
+  </section>
+</aside>
+
+<main class="main">
+  <div class="pctl">
+    <button type="button" class="ibtn bd" aria-label="แผ่นก่อนหน้า" [disabled]="curPage() <= 1" (click)="movePage(-1)"><app-icon [d]="I.prev" [size]="16" /></button>
+    <span style="min-width: 110px; text-align: center; font-weight: 500">แผ่นที่ {{ curPage() }} จาก {{ sheetCount() }}</span>
+    <button type="button" class="ibtn bd" aria-label="แผ่นถัดไป" [disabled]="curPage() >= sheetCount()" (click)="movePage(1)"><app-icon [d]="I.next" [size]="16" /></button>
+    <span style="font-size: 12px; color: var(--mut)">ฉลาก {{ range().first }}–{{ range().last }}</span>
+  </div>
+
+  <div class="pv">
+    @for (cells of sheets(); track $index) {
+      <div class="sheet-wrap" [class.cur]="$index + 1 === curPage()">
+        <div class="sheet">
+          @for (c of cells; track $index) {
+            @if (c.filled && labelUrl()) {
+              <img class="cell" [class.frame]="frame()" [attr.style]="c.style" [src]="labelUrl()" alt="" />
+            } @else if (!c.filled) {
+              <div class="cell ghost" [attr.style]="c.style"></div>
+            }
+          }
+        </div>
+      </div>
+    }
+
+    <div class="sum">
+      <h2>สรุปงานพิมพ์</h2>
+      <dl>
+        <div><dt>เลย์เอาต์</dt><dd>{{ docs.doc().name || '—' }}</dd></div>
+        <div><dt>ขนาดฉลาก</dt><dd>{{ docs.doc().pageWidth }} × {{ docs.doc().pageHeight }} มม.</dd></div>
+        <div><dt>จำนวนฉลาก</dt><dd>{{ count() }} ดวง</dd></div>
+        <div><dt>ฉลากต่อแผ่น</dt><dd>{{ cols() }} × {{ rows() }} = {{ perSheet() }}</dd></div>
+        <div><dt>จำนวนแผ่น</dt><dd>{{ sheetCount() }} แผ่น A4</dd></div>
+      </dl>
+      <button type="button" class="btn primary" style="justify-content: center" (click)="print()">
+        <app-icon [d]="I.print" />พิมพ์ {{ sheetCount() }} แผ่น
+      </button>
+      <div class="note">
+        <app-icon [d]="I.info" />
+        <span>ในหน้าต่างพิมพ์ ให้เลือกกระดาษ A4 ตั้งขอบเป็น “ไม่มี” และสเกล 100% เพื่อให้ฉลากตรงกับแผ่นสติกเกอร์</span>
+      </div>
+    </div>
+  </div>
+</main>
